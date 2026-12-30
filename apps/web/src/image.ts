@@ -1,4 +1,5 @@
-const MAX_SIDE = 1280;
+// A local model needs about 8 s for 768 px, against 13 s for 1280 px.
+const MAX_SIDE = 768;
 
 // Redrawing the picture makes it lighter to send and drops its metadata, which
 // can include the place where it was taken.

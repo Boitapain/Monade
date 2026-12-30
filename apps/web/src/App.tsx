@@ -8,7 +8,7 @@ type Analysis =
   | { step: "done"; result: AnalysisResult }
   | { step: "failed"; message: string };
 
-const ANALYSIS_FAILED = "L'analyse n'a pas abouti. Vérifiez la connexion, puis réessayez.";
+const ANALYSIS_FAILED = "L'analyse n'a pas abouti. Réessayez dans un instant.";
 const IMAGE_UNREADABLE = "Cette image est illisible. Essayez-en une autre.";
 
 export function App() {

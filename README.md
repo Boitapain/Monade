@@ -4,11 +4,11 @@ Application mobile open source d'analyse visuelle, conçue pour être adaptée �
 
 L'utilisateur vise un sujet avec la caméra de son téléphone et déclenche l'analyse d'un appui. L'image est traitée par le modèle d'IA que l'organisation a choisi, et la réponse s'appuie sur ses propres documents.
 
-> **État du projet : version 0.1.0 en développement.** L'application fonctionne en mode démonstration : elle renvoie un résultat fictif, aucun modèle n'étant encore raccordé.
+> **État du projet : version 0.1.0 en développement.** L'application analyse une image avec un modèle local, ou renvoie un résultat fictif en mode démonstration. Les réponses ne s'appuient pas encore sur des fiches de référence.
 
 ## Caractéristiques prévues
 
-- **Application web installable :** compatible Android et iOS, distribuée par simple lien.
+- **Application web installable :** conçue pour Android et iOS, distribuée par simple lien. Android n'a pas encore été testé.
 - **Modèle interchangeable :** hébergé localement ou à distance, raccordé par configuration.
 - **Adaptation sans code :** un domaine se compose d'une configuration et de fiches de référence.
 - **Réponses sourcées :** la source est affichée et les résultats incertains sont signalés.
@@ -31,6 +31,24 @@ scripts/start.sh
 ```
 
 L'application est disponible sur <http://localhost:8000>. Les navigateurs n'autorisent la caméra qu'en HTTPS ou sur `localhost` : l'accès depuis un téléphone nécessite donc une adresse HTTPS.
+
+### Raccorder un modèle local
+
+Sans configuration, l'application fonctionne en mode démonstration. Pour utiliser un modèle, installer [Ollama](https://ollama.com), puis télécharger le modèle :
+
+```bash
+ollama pull qwen3-vl:2b-instruct
+```
+
+Créer le fichier de configuration, puis relancer l'application :
+
+```bash
+cp .env.example .env
+```
+
+Tout modèle de vision compatible avec le format OpenAI convient, à condition de fonctionner sur la même machine. Les modèles distants sont refusés pour le moment.
+
+### Contrôles
 
 Exécuter l'ensemble des contrôles :
 
