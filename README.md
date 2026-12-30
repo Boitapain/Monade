@@ -8,7 +8,7 @@ L'utilisateur vise un sujet avec la caméra de son téléphone et déclenche l'a
 
 ## Caractéristiques prévues
 
-- **Application web installable :** compatible Android et iOS, distribuée par simple lien.
+- **Application web installable :** conçue pour Android et iOS, distribuée par simple lien. Android n'a pas encore été testé.
 - **Modèle interchangeable :** hébergé localement ou à distance, raccordé par configuration.
 - **Adaptation sans code :** un domaine se compose d'une configuration et de fiches de référence.
 - **Réponses sourcées :** la source est affichée et les résultats incertains sont signalés.

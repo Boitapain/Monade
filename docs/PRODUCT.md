@@ -152,7 +152,7 @@ Chaque version est publiée avant le début de la suivante.
 - [ ] Mode démonstration, puis raccordement au modèle local
 - [ ] Accès HTTPS privé depuis un téléphone, avec Tailscale
 
-**Critère de validation :** l'analyse d'une plante aboutit à une réponse du modèle sur un téléphone Android et sur un iPhone.
+**Critère de validation :** l'analyse d'une plante aboutit à une réponse du modèle sur un iPhone. Android n'est pas testé dans cette version, faute d'appareil disponible.
 
 ### Version 0.2.0 : domaine et évaluation
 
