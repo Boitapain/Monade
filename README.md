@@ -4,7 +4,7 @@ Application mobile open source d'analyse visuelle, conçue pour être adaptée �
 
 L'utilisateur vise un sujet avec la caméra de son téléphone et déclenche l'analyse d'un appui. L'image est traitée par le modèle d'IA que l'organisation a choisi, et la réponse s'appuie sur ses propres documents.
 
-> **État du projet : cadrage.** Le développement n'a pas commencé et aucune version n'est disponible.
+> **État du projet : version 0.1.0 en développement.** L'application fonctionne en mode démonstration : elle renvoie un résultat fictif, aucun modèle n'étant encore raccordé.
 
 ## Caractéristiques prévues
 
@@ -20,6 +20,22 @@ Le domaine de démonstration portera sur les plantes d'intérieur.
 
 ```text
 image → identification du sujet → recherche de la fiche → réponse sourcée
+```
+
+## Démarrage
+
+Prérequis : Node.js 24 ou version ultérieure, et [uv](https://docs.astral.sh/uv/).
+
+```bash
+scripts/start.sh
+```
+
+L'application est disponible sur <http://localhost:8000>. Les navigateurs n'autorisent la caméra qu'en HTTPS ou sur `localhost` : l'accès depuis un téléphone nécessite donc une adresse HTTPS.
+
+Exécuter l'ensemble des contrôles :
+
+```bash
+scripts/check.sh
 ```
 
 ## Documentation
