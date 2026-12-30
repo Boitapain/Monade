@@ -5,6 +5,10 @@ from typing import Protocol
 from pydantic import BaseModel
 
 
+class AnalysisError(Exception):
+    """The analysis could not produce a result."""
+
+
 class AnalysisResult(BaseModel):
     subject: str
     answer: str

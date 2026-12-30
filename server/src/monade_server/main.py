@@ -1,12 +1,16 @@
 """HTTP entry point: the API and, once built, the web app."""
 
+import logging
 from importlib.metadata import version
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
 
-from monade_server.analysis import AnalysisResult, Analyzer, DemoAnalyzer
+from monade_server.analysis import AnalysisError, AnalysisResult, Analyzer
+from monade_server.model import analyzer_from_environment
+
+logger = logging.getLogger("uvicorn.error")
 
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 ACCEPTED_MEDIA_TYPES = {"image/jpeg", "image/png", "image/webp"}
@@ -38,7 +42,12 @@ def create_app(analyzer: Analyzer, web_build: Path = WEB_BUILD) -> FastAPI:
         media_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
         if media_type not in ACCEPTED_MEDIA_TYPES:
             raise HTTPException(status_code=415, detail="Unsupported image type")
-        return await analyzer.analyze(await read_image(request), media_type)
+        image = await read_image(request)
+        try:
+            return await analyzer.analyze(image, media_type)
+        except AnalysisError as error:
+            logger.error("Analysis failed: %s", error)
+            raise HTTPException(status_code=502, detail="Analysis failed") from error
 
     # Serving the app and the API from one address avoids any CORS setup.
     if web_build.is_dir():
@@ -47,4 +56,4 @@ def create_app(analyzer: Analyzer, web_build: Path = WEB_BUILD) -> FastAPI:
     return app
 
 
-app = create_app(DemoAnalyzer())
+app = create_app(analyzer_from_environment())
