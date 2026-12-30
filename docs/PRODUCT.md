@@ -137,7 +137,7 @@ Le code du socle reste indépendant du domaine de démonstration.
 L'application, le serveur et le modèle fonctionnent sur un Mac M1 doté de 8 Go de mémoire. Le mainteneur en est le seul utilisateur.
 
 - **Accès :** réseau privé Tailscale, qui fournit le HTTPS nécessaire à la caméra. L'application n'est pas exposée sur Internet.
-- **Modèle :** Qwen3-VL 4B avec Ollama. La version 2B constitue la solution de repli si la mémoire ou le temps de réponse posent problème.
+- **Modèle :** Qwen3-VL 2B avec Ollama, sur des images réduites à 768 px. Le temps de réponse observé est d'environ 8 secondes, contre 17 secondes pour la version 4B. Leur qualité sera comparée en version 0.2.0.
 - **Modèle distant :** introduit en version 0.2.0, à des fins de comparaison.
 
 ## 7. Feuille de route
@@ -204,7 +204,7 @@ Les risques de sécurité sont traités dans [SECURITY.md](SECURITY.md).
 | Comportement instable de la caméra sur iOS | Tests sur iPhone dès la version 0.1.0, dans le navigateur et en application installée |
 | Consommation excessive de la batterie | Arrêt de la caméra en arrière-plan et pendant l'affichage d'un résultat |
 | Forks difficiles à mettre à jour | Personnalisation par configuration, ruptures de compatibilité limitées et documentées |
-| Modèle local trop lent ou insuffisant | Version 2B, puis modèle distant par simple changement de configuration |
+| Modèle local trop lent ou insuffisant | Version 4B si la qualité prime, puis modèle distant par simple changement de configuration |
 | Licence de données incompatible | Vérification avant usage, aucune redistribution par défaut |
 | Élargissement non maîtrisé du périmètre | Enregistrement des nouvelles demandes sous forme d'issues, hors de la version en cours |
 
