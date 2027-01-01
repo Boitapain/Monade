@@ -57,7 +57,8 @@ test("one tap shows the result, flags the demo and releases the camera", async (
   expect(await screen.findByText("Sujet de démonstration")).toBeTruthy();
   expect(screen.getByText("Démonstration")).toBeTruthy();
   expect(fetchMock).toHaveBeenCalledTimes(1);
-  expect(stopTrack).toHaveBeenCalled();
+  // React releases the camera just after it displays the result.
+  await waitFor(() => expect(stopTrack).toHaveBeenCalled());
 });
 
 test("a double tap sends a single image", async () => {
