@@ -4,7 +4,7 @@ Application mobile open source d'analyse visuelle, conçue pour être adaptée �
 
 L'utilisateur vise un sujet avec la caméra de son téléphone et déclenche l'analyse d'un appui. L'image est traitée par le modèle d'IA que l'organisation a choisi, et la réponse s'appuie sur ses propres documents.
 
-> **État du projet : version 0.1.0 en développement.** L'application analyse une image avec un modèle local, ou renvoie un résultat fictif en mode démonstration. Les réponses ne s'appuient pas encore sur des fiches de référence.
+> **État du projet : version 0.1.0.** L'application analyse une image avec un modèle local, ou renvoie un résultat fictif en mode démonstration. Les réponses ne s'appuient pas encore sur des fiches de référence.
 
 ## Caractéristiques prévues
 
@@ -63,6 +63,7 @@ scripts/check.sh
 | [Document de cadrage](docs/PRODUCT.md) | Vision, périmètre, architecture, feuille de route |
 | [Sécurité](docs/SECURITY.md) | Éléments à protéger, menaces, risques acceptés |
 | [Règles de contribution](CONTRIBUTING.md) | Branches, commits, versions, qualité |
+| [Journal des modifications](CHANGELOG.md) | Ajouts et limites connues de chaque version |
 
 ## Licence
 

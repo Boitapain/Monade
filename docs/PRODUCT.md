@@ -146,11 +146,11 @@ Chaque version est publiée avant le début de la suivante.
 
 ### Version 0.1.0 : chaîne complète
 
-- [ ] Structure du dépôt et contrôles automatiques
-- [ ] Caméra en direct, déclenchement et affichage du résultat
-- [ ] Sélection d'une photo existante si la caméra est indisponible
-- [ ] Mode démonstration, puis raccordement au modèle local
-- [ ] Accès HTTPS privé depuis un téléphone, avec Tailscale
+- [x] Structure du dépôt et contrôles automatiques
+- [x] Caméra en direct, déclenchement et affichage du résultat
+- [x] Sélection d'une photo existante si la caméra est indisponible
+- [x] Mode démonstration, puis raccordement au modèle local
+- [x] Accès HTTPS privé depuis un téléphone, avec Tailscale
 
 **Critère de validation :** l'analyse d'une plante aboutit à une réponse du modèle sur un iPhone. Android n'est pas testé dans cette version, faute d'appareil disponible.
 
