@@ -1,0 +1,202 @@
+/* The variables below are the ones a fork is expected to change. */
+:root {
+  --ink: #101418;
+  --paper: #f4f6f3;
+  --accent: #ffc53d;
+  --muted: #56605a;
+  --gap: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font:
+    17px / 1.45 system-ui,
+    sans-serif;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * Four corner marks, drawn with gradients to avoid extra elements.
+ * No `background` shorthand here: forced dark modes turn it into an opaque box
+ * that hides the camera.
+ */
+.frame {
+  --mark: linear-gradient(var(--paper) 0 0);
+  position: absolute;
+  inset: 18% 10% 28%;
+  background-image:
+    var(--mark), var(--mark), var(--mark), var(--mark), var(--mark), var(--mark), var(--mark),
+    var(--mark);
+  background-position:
+    0 0,
+    0 0,
+    100% 0,
+    100% 0,
+    0 100%,
+    0 100%,
+    100% 100%,
+    100% 100%;
+  background-size:
+    28px 3px,
+    3px 28px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.notice {
+  position: absolute;
+  inset: 0 var(--gap) 30%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 34ch;
+  margin-inline: auto;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* Models often answer in lower case. */
+h1::first-letter {
+  text-transform: uppercase;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+.controls {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 16px;
+  padding: 48px var(--gap) max(24px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgb(16 20 24 / 75%));
+}
+
+.shutter {
+  width: 80px;
+  height: 80px;
+  border: 6px solid var(--ink);
+  border-radius: 50%;
+  outline: 4px solid var(--accent);
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.shutter:active {
+  transform: scale(0.94);
+}
+
+.shutter:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pick {
+  padding: 12px 16px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pick input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.panel {
+  position: absolute;
+  inset: auto 0 0;
+  max-height: 70%;
+  overflow-y: auto;
+  padding: 24px var(--gap) max(24px, env(safe-area-inset-bottom));
+  border-top: 4px solid var(--accent);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.tag {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.warning {
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-weight: 600;
+}
+
+.source {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.close {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:focus-visible,
+.pick:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: rise 180ms ease-out;
+  }
+
+  .pending {
+    animation: breathe 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}

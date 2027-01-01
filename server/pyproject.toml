@@ -1,0 +1,25 @@
+[project]
+name = "monade-server"
+version = "0.1.0"
+description = "Monade API: receives an image and returns a sourced answer."
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.170,<0.171", "httpx>=0.29,<0.30", "uvicorn>=0.58,<0.59"]
+
+[dependency-groups]
+dev = ["pytest>=9.2", "ruff>=0.17"]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
